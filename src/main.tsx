@@ -237,9 +237,9 @@ function App() {
     <main className="app-shell">
       <div className="page-wrap">
         <header className="topbar">
-          <a className="brand" href="#top" aria-label="Touchline home">
-            <span className="brand-mark">T</span>
-            <span>TOUCHLINE<span className="brand-dot">.</span></span>
+          <a className="brand" href="#top" aria-label="Gameup home">
+            <span className="brand-mark">G</span>
+            <span>GAMEUP<span className="brand-dot">.</span></span>
           </a>
           <div className="account-area">
             {account ? (
@@ -271,7 +271,7 @@ function App() {
         <section className="league-section" aria-labelledby="league-heading">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Competition index</p>
+              <p className="eyebrow">Competition</p>
               <h2 id="league-heading">Football leagues</h2>
             </div>
             <span className="count-label">{leaguesLoading ? "Loading..." : `${leagues.length} available`}</span>
@@ -309,7 +309,7 @@ function App() {
           <section className="member-dashboard" aria-label="Member season dashboard">
             <div className="section-heading dashboard-heading">
               <div>
-                <p className="eyebrow">Member dashboard</p>
+                <p className="eyebrow">Dashboard</p>
                 <h2>{selectedLeague.name}</h2>
               </div>
               <label className="select-control">
@@ -331,7 +331,7 @@ function App() {
             <div className="league-data-grid">
               <section className="league-data-panel" aria-labelledby="teams-heading">
                 <div className="league-data-heading">
-                  <div><p className="eyebrow">Competition roster</p><h3 id="teams-heading">Teams</h3></div>
+                  <div><p className="eyebrow">Competitions</p><h3 id="teams-heading">Teams</h3></div>
                   {!teamsLoading && !teamsError && <span className="count-label">{leagueTeams.length} teams</span>}
                 </div>
                 {teamsError ? (
@@ -356,7 +356,7 @@ function App() {
 
               <section className="league-data-panel" aria-labelledby="upcoming-heading">
                 <div className="league-data-heading">
-                  <div><p className="eyebrow">Next fixtures</p><h3 id="upcoming-heading">Upcoming matches</h3></div>
+                  <div><p className="eyebrow">Next</p><h3 id="upcoming-heading">Upcoming matches</h3></div>
                   {!matchesLoading && !matchesError && <span className="count-label">{upcomingMatches.length} scheduled</span>}
                 </div>
                 {matchesError ? (
@@ -417,7 +417,7 @@ function App() {
                 <section className="player-explorer" aria-labelledby="player-heading">
                   <div className="explorer-heading">
                     <div><p className="eyebrow">Player records</p><h2 id="player-heading">Explore a player</h2></div>
-                    <p className="explainer">Choose a player and load their appearances and season totals.</p>
+                    <p className="explainer">Choose a player for their season totals.</p>
                   </div>
                   <div className="player-controls">
                     <label className="select-control player-select">
@@ -485,7 +485,7 @@ function App() {
         {!account && !accountLoading && (
           <p className="member-prompt">Sign in to explore player seasons, match appearances, league winners, and top scorers.</p>
         )}
-        <footer className="page-footer"><span>GAME APP.... / FOOTBALL DATA</span><span>League and player data supplied by football-data.org</span></footer>
+        <footer className="page-footer"><span>GAMEUP / FOOTBALL DATA</span><span></span></footer>
       </div>
     </main>
   );

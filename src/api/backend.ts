@@ -1,9 +1,7 @@
-const API_BASE_URL = (
-  import.meta.env.VITE_BACKEND_API_URL ?? "http://localhost:3317/api"
-).replace(/\/+$/, "");
+const API_BASE_URL = import.meta.env.VITE_BACKEND_API_URL ?? "http://localhost:3317/api";
 
 export function backendUrl(path: string): string {
-  return `${API_BASE_URL}/${path.replace(/^\/+/, "")}`;
+  return `${API_BASE_URL}/${path}`;
 }
 
 type BackendRequestOptions = RequestInit & {
@@ -14,7 +12,7 @@ export async function backendRequest<T>(
   path: string,
   options: BackendRequestOptions = {}
 ): Promise<T> {
-  const normalizedPath = path.replace(/^\/+/, "");
+  const normalizedPath = path;
   const url = new URL(backendUrl(normalizedPath));
   const { query, ...requestOptions } = options;
 
@@ -25,8 +23,7 @@ export async function backendRequest<T>(
   const response = await fetch(url, { credentials: "include", ...requestOptions });
 
   if (!response.ok) {
-    const errorBody = await response.json().catch(() => undefined) as
-      | { message?: string }
+    const errorBody = await response.json().catch(() => undefined) as { message?: string }
       | undefined;
     throw new Error(
       errorBody?.message ?? `Backend API returned ${response.status} for /${normalizedPath}`
