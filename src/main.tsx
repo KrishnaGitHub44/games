@@ -483,9 +483,9 @@ function App() {
         )}
 
         {!account && !accountLoading && (
-          <p className="member-prompt">Sign in to explore player seasons, match appearances, league winners, and top scorers.</p>
+          <p className="member-prompt">Sign in to explore seasons, matches, winners, and top scorers.</p>
         )}
-        <footer className="page-footer"><span>GAMEUP / FOOTBALL DATA</span><span></span></footer>
+        <footer className="page-footer"><span>GAMEUP...STILL IMPROVING</span><span></span></footer>
       </div>
     </main>
   );
